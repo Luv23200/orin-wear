@@ -1,0 +1,22 @@
+[
+ {
+  "id": "seed1",
+  "name": "Moncler x Valentino Пуховик",
+  "price": 3199,
+  "oldPrice": 0,
+  "category": "puffer",
+  "sub": "",
+  "ny": false,
+  "tag": "NEW DROP",
+  "description": "Moncler x Valentino Пуховик\n\nСтильний та практичний пуховик Moncler x Valentino, що поєднує сучасний дизайн, комфорт і універсальність. Чудово підійде для повсякденних образів у холодну пору року.\n\nХарактеристики:\n• Бренд: Moncler x Valentino\n• Артикул: PF034\n• Наповнювач: холофайбер\n• Колір: чорний\n• Розміри: S, M, L, XL\n• Доставка: здійснюємо відправлення за кордон.",
+  "sizes": "S, M , L, XL",
+  "images": [
+   "uploads/seed1-1.jpg",
+   "uploads/seed1-2.jpg",
+   "uploads/seed1-3.jpg",
+   "uploads/seed1-4.jpg",
+   "uploads/seed1-5.jpg"
+  ],
+  "image": "uploads/seed1-1.jpg"
+ }
+]
