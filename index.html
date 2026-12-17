@@ -848,12 +848,9 @@ html body .hero:after {z-index:3!important;}
       <div class="filters">
         <button class="filter active" data-filter="all" onclick="setFilter('all',this)">ВСЕ</button>
         <button class="filter" data-filter="top" onclick="setFilter('top',this)">КОФТИ</button>
-        <button class="filter" data-filter="jacket" onclick="setFilter('jacket',this)">КУРТКИ</button>
-        <button class="filter" data-filter="windbreaker" onclick="setFilter('windbreaker',this)">ВІТРОВКИ</button>
-        <button class="filter" data-filter="puffer" onclick="setFilter('puffer',this)">ПУХОВИКИ</button>
-        <button class="filter" data-filter="vest" onclick="setFilter('vest',this)">ЖИЛЕТКИ</button>
-        <button class="filter" data-filter="pants" onclick="setFilter('pants',this)">ШТАНИ</button>
-        <button class="filter" data-filter="jeans" onclick="setFilter('jeans',this)">ДЖИНСИ</button>
+        <button class="filter" data-filter="pants" onclick="setFilter('pants',this)">ШТАНИ | ДЖИНСИ</button>
+        <button class="filter" data-filter="wind" onclick="setFilter('wind',this)">ВІТРОВКИ | ЖИЛЕТКИ</button>
+        <button class="filter" data-filter="outer" onclick="setFilter('outer',this)">ПУХОВИКИ | КУРТКИ</button>
         <button class="filter" data-filter="shorts" onclick="setFilter('shorts',this)">ШОРТИ</button>
         <button class="filter" data-filter="tshirt" onclick="setFilter('tshirt',this)">ФУТБОЛКИ</button>
         <button class="filter" data-filter="bags" onclick="setFilter('bags',this)">СУМКИ</button>
@@ -899,10 +896,11 @@ const TELEGRAM = 'orinwear';
 
 let products=[],isAdmin=false,activeSub='all';
 let settings={bannerOn:true,bannerTitle:'НОВОРІЧНІ ПРОПОЗИЦІЇ',bannerText:'Святкові ціни на улюблені речі. Обирай подарунок собі та близьким.'};
-const SUBS=[['hoodie','Худі'],['ziphoodie','Зіп худі'],['sweatshirt','Світшоти'],['longsleeve','Лонгсліви'],['sweater','Светри'],['cardigan','Кардигани'],['fleece','Фліси']];
-const CATS=[['top','Кофти'],['jacket','Куртки'],['windbreaker','Вітровки'],['puffer','Пуховики'],['vest','Жилетки'],['pants','Штани'],['jeans','Джинси'],['shorts','Шорти'],['tshirt','Футболки'],['bags','Сумки'],['accessories','Аксесуари'],['other','Різне']];
+const SUBMAP={top:[['hoodie','Худі'],['ziphoodie','Зіп худі'],['sweatshirt','Світшоти'],['longsleeve','Лонгсліви'],['sweater','Светри'],['cardigan','Кардигани'],['fleece','Фліси']],pants:[['pants','Штани'],['jeans','Джинси']],wind:[['windbreaker','Вітровки'],['vest','Жилетки']],outer:[['puffer','Пуховики'],['jacket','Куртки']]};
+const CATS=[['top','Кофти'],['pants','Штани | Джинси'],['wind','Вітровки | Жилетки'],['outer','Пуховики | Куртки'],['shorts','Шорти'],['tshirt','Футболки'],['bags','Сумки'],['accessories','Аксесуари'],['other','Різне']];
+function fixCat(p){const m={jacket:['outer','jacket'],puffer:['outer','puffer'],windbreaker:['wind','windbreaker'],vest:['wind','vest'],jeans:['pants','jeans']};if(m[p.category]){p.sub=m[p.category][1];p.category=m[p.category][0]}else if(p.category==='pants'&&!p.sub)p.sub='pants';return p}
 async function api(a,body){const r=await fetch('api.php?a='+a,{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json','X-Requested-With':'orin'}:{},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({error:'Сервер повернув неочікувану відповідь (потрібен хостинг з PHP)'}));if(!r.ok||j.error)throw new Error(j.error||'Помилка сервера');return j}
-function applyData(j){products=j.products||[];if(j.settings)settings=Object.assign(settings,j.settings);isAdmin=!!j.admin;renderBanner();renderProducts()}
+function applyData(j){products=(j.products||[]).map(fixCat);if(j.settings)settings=Object.assign(settings,j.settings);isAdmin=!!j.admin;renderBanner();renderProducts()}
 function renderBanner(){const b=document.getElementById('nyBanner');b.hidden=!settings.bannerOn;document.getElementById('nyTitle').textContent=settings.bannerTitle;document.getElementById('nyText').textContent=settings.bannerText}
 async function init(){updateCount();try{applyData(await api('list'))}catch(e){document.getElementById('products').innerHTML='<div class="empty">Каталог недоступний: відкрийте сайт з хостингу з PHP.</div>'}}
 
@@ -918,7 +916,7 @@ function renderProducts(){
   const ok=p=>activeFilter==='all'||(activeFilter==='ny'?p.ny:p.category===activeFilter&&(activeSub==='all'||p.sub===activeSub));
   const visible=products.map((p,i)=>({...p,_i:i})).filter(p=>ok(p)&&(!q||p.name.toLowerCase().includes(q)));
   document.getElementById('productCount').textContent=visible.length+' ТОВАРІВ';
-  document.getElementById('subfilters').innerHTML=activeFilter==='top'?[['all','ВСІ КОФТИ'],...SUBS.map(s=>[s[0],s[1].toUpperCase()])].map(([v,t])=>`<button class="sub${activeSub===v?' active':''}" onclick="setSub('${v}')">${t}</button>`).join(''):'';
+  document.getElementById('subfilters').innerHTML=SUBMAP[activeFilter]?[['all','ВСІ'],...SUBMAP[activeFilter].map(s=>[s[0],s[1].toUpperCase()])].map(([v,t])=>`<button class="sub${activeSub===v?' active':''}" onclick="setSub('${v}')">${t}</button>`).join(''):'';
   document.getElementById('products').innerHTML=visible.length?visible.map(p=>`<article class="product" onclick="openProduct(${p._i})"><div class="photo">${gallery(p)}<span class="tag">${esc(p.tag||'ORIN DROP')}</span></div>${galBar(p)}<div class="info"><div class="name">${esc(p.name)}</div><div class="price">${priceHtml(p)}</div></div><div class="details">${esc(p.sizes||'Розміри уточнюйте')}</div><a class="order-btn" href="${orderUrl(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">ЗАМОВИТИ В TELEGRAM</a></article>`).join(''):'<div class="empty">ТОВАРІВ НЕ ЗНАЙДЕНО</div>';
 }
 function priceHtml(p){return (p.oldPrice>p.price?`<s class="old">${money(p.oldPrice)}</s>`:'')+money(p.price)}
@@ -945,13 +943,13 @@ function openAdmin(){document.getElementById('adminModal').classList.add('show')
 function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
 async function loginAdmin(){try{await api('login',{password:document.getElementById('adminPin').value});isAdmin=true;renderAdmin()}catch(e){uiAlert(e.message)}}
 async function logoutAdmin(){try{await api('logout',{})}catch(e){}isAdmin=false;closeAdmin()}
-function catLabel(p){const c=(CATS.find(x=>x[0]===p.category)||[0,p.category])[1],s=(SUBS.find(x=>x[0]===p.sub)||[0,''])[1];return c+(s?' / '+s:'')+(p.ny?' · 🎄':'')}
+function catLabel(p){const c=(CATS.find(x=>x[0]===p.category)||[0,p.category])[1],s=((SUBMAP[p.category]||[]).find(x=>x[0]===p.sub)||[0,''])[1];return c+(s?' / '+s:'')+(p.ny?' · 🎄':'')}
 function renderAdmin(){
  document.getElementById('adminContent').innerHTML=`<div class="admin-panel"><div class="admin-top"><div><div class="eyebrow">ORIN WEAR / CONTROL</div><h2>КЕРУВАННЯ ТОВАРАМИ</h2><p class="hint">У каталозі: ${products.length} товарів</p></div><div class="admin-buttons"><button class="primary" onclick="editProduct(-1)">＋ ДОДАТИ ТОВАР</button><button onclick="logoutAdmin()">ВИЙТИ</button></div></div>
  <div class="admin-sec"><h3>НОВОРІЧНИЙ БАНЕР</h3><label class="chk"><input type="checkbox" id="sOn" ${settings.bannerOn?'checked':''}> Показувати банер на сайті</label><div class="field"><label>ЗАГОЛОВОК</label><input id="sTitle" value="${esc(settings.bannerTitle)}"></div><div class="field"><label>ТЕКСТ</label><textarea id="sText">${esc(settings.bannerText)}</textarea></div><button class="primary" onclick="saveSettings()">ЗБЕРЕГТИ БАНЕР</button></div>
  <div id="adminForm"></div><div class="admin-list">${products.map((p,i)=>`<div class="admin-item"><img src="${esc(p.image)}"><div><b>${esc(p.name)}</b><small>${money(p.price)} · ${esc(catLabel(p))}</small></div><div class="admin-buttons"><button onclick="editProduct(${i})">ЗМІНИТИ</button><button class="danger" onclick="deleteProduct(${i})">ВИДАЛИТИ</button></div></div>`).join('')||'<p class="hint">Каталог порожній.</p>'}</div><p class="admin-note">Усі зміни зберігаються на сервері й одразу видні всім відвідувачам.</p></div>`}
 async function saveSettings(){try{applyData(await api('settings',{settings:{bannerOn:document.getElementById('sOn').checked,bannerTitle:document.getElementById('sTitle').value,bannerText:document.getElementById('sText').value}}));renderAdmin();uiAlert('Банер збережено.')}catch(e){uiAlert(e.message)}}
-function subToggle(){document.getElementById('subField').style.display=document.getElementById('fCat').value==='top'?'':'none'}
+function subToggle(cur){const s=SUBMAP[document.getElementById('fCat').value]||[];document.getElementById('subField').style.display=s.length?'':'none';document.getElementById('fSub').innerHTML=s.map(([v,t])=>`<option value="${v}"${v===cur?' selected':''}>${t}</option>`).join('')}
 function editProduct(i){
   const p=i<0?{name:'',price:'',oldPrice:'',category:'top',sub:'hoodie',ny:false,tag:'NEW DROP',description:'',sizes:'',image:''}:products[i];
   document.getElementById('adminForm').innerHTML=`<div class="admin-sec"><h3>${i<0?'НОВИЙ ТОВАР':'РЕДАГУВАТИ ТОВАР'}</h3><div class="form-grid">
@@ -959,14 +957,14 @@ function editProduct(i){
   <div class="field"><label>ЦІНА, ГРН</label><input id="fPrice" type="number" min="1" value="${esc(p.price)}"></div>
   <div class="field"><label>СТАРА ЦІНА (для знижки, не обов'язково)</label><input id="fOld" type="number" min="0" value="${esc(p.oldPrice||'')}"></div>
   <div class="field"><label>КАТЕГОРІЯ</label><select id="fCat" onchange="subToggle()">${CATS.map(([v,t])=>`<option value="${v}" ${p.category===v?'selected':''}>${t}</option>`).join('')}</select></div>
-  <div class="field" id="subField"><label>ПІДКАТЕГОРІЯ КОФТ</label><select id="fSub">${SUBS.map(([v,t])=>`<option value="${v}" ${p.sub===v?'selected':''}>${t}</option>`).join('')}</select></div>
+  <div class="field" id="subField"><label>ПІДКАТЕГОРІЯ</label><select id="fSub"></select></div>
   <div class="field"><label>МІТКА</label><input id="fTag" value="${esc(p.tag||'NEW DROP')}"></div>
   <div class="field full"><label class="chk"><input type="checkbox" id="fNy" ${p.ny?'checked':''}> 🎄 Новорічна пропозиція (потрапить у категорію «Новорічні пропозиції»)</label></div>
   <div class="field full"><label>ОПИС</label><textarea id="fDesc">${esc(p.description||'')}</textarea></div>
   <div class="field"><label>РОЗМІРИ</label><input id="fSizes" value="${esc(p.sizes||'')}"></div>
   <div class="field"><label>ФОТО ТОВАРУ</label><input id="fImage" type="file" accept="image/*" multiple onchange="previewImages(this)"><small class="gal-hint">Можна вибрати кілька фото. Перше буде головним.</small></div>
   </div><div id="previews" class="gal-previews"></div><div style="display:flex;gap:8px;margin-top:15px"><button class="primary" onclick="saveProduct(${i})">ЗБЕРЕГТИ</button><button class="filter" onclick="document.getElementById('adminForm').innerHTML=''">СКАСУВАТИ</button></div></div>`;
-  window.pendingImages=[...imagesOf(p)];window.photoJobs=0;renderPreviews();subToggle();
+  window.pendingImages=[...imagesOf(p)];window.photoJobs=0;renderPreviews();subToggle(p.sub);
 }
 function imagesOf(p){const a=Array.isArray(p.images)?p.images.filter(x=>typeof x==='string'&&x):[];return a.length?a:(p.image?[p.image]:[])}
 function gallery(p,big){
@@ -1002,7 +1000,7 @@ async function saveProduct(i){
   const g=x=>document.getElementById(x),name=g('fName').value.trim(),price=Number(g('fPrice').value);
   if(!name||!price||price<1){uiAlert('Вкажи назву та коректну ціну.');return}
   const cat=g('fCat').value;
-  const p={id:i<0?'':products[i].id,name,price,oldPrice:Number(g('fOld').value)||0,category:cat,sub:cat==='top'?g('fSub').value:'',ny:g('fNy').checked,tag:g('fTag').value.trim()||'ORIN DROP',description:g('fDesc').value.trim(),sizes:g('fSizes').value.trim(),images:[...window.pendingImages]};
+  const p={id:i<0?'':products[i].id,name,price,oldPrice:Number(g('fOld').value)||0,category:cat,sub:SUBMAP[cat]?g('fSub').value:'',ny:g('fNy').checked,tag:g('fTag').value.trim()||'ORIN DROP',description:g('fDesc').value.trim(),sizes:g('fSizes').value.trim(),images:[...window.pendingImages]};
   uiAlert('Зберігаю...');
   try{applyData(await api('save',{product:p}));renderAdmin();uiAlert('Збережено — товар видно всім відвідувачам.')}catch(e){uiAlert(e.message)}
 }
