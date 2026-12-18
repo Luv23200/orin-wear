@@ -14,10 +14,18 @@ session_start();
 function out($d, $c = 200) { http_response_code($c); echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
 function rd($f, $def) { return is_file($f) ? (json_decode((string)file_get_contents($f), true) ?? $def) : $def; }
 function wr($f, $d) { file_put_contents($f, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX); }
+function fixcat($p) {
+  $m = ['jacket' => ['outer', 'jacket'], 'puffer' => ['outer', 'puffer'], 'windbreaker' => ['wind', 'windbreaker'], 'vest' => ['wind', 'vest'], 'jeans' => ['pants', 'jeans']];
+  $c = $p['category'] ?? '';
+  if (isset($m[$c])) { $p['category'] = $m[$c][0]; $p['sub'] = $m[$c][1]; }
+  elseif ($c === 'pants' && empty($p['sub'])) $p['sub'] = 'pants';
+  elseif ($c === 'shorts' && empty($p['sub'])) $p['sub'] = 'shorts';
+  return $p;
+}
 function state() {
   global $pf, $sf;
   $def = ['bannerOn' => true, 'bannerTitle' => 'НОВОРІЧНІ ПРОПОЗИЦІЇ', 'bannerText' => 'Святкові ціни на улюблені речі. Обирай подарунок собі та близьким.'];
-  return ['products' => array_values(rd($pf, [])), 'settings' => array_merge($def, rd($sf, [])), 'admin' => !empty($_SESSION['admin'])];
+  return ['products' => array_map('fixcat', array_values(rd($pf, []))), 'settings' => array_merge($def, rd($sf, [])), 'admin' => !empty($_SESSION['admin'])];
 }
 function saveImg($s, $upDir) {
   if (preg_match('~^data:image/(?:jpeg|png|webp);base64,(.+)$~s', $s, $m)) {
@@ -50,8 +58,9 @@ if ($a === 'save') {
   $p = $in['product'] ?? [];
   $name = trim((string)($p['name'] ?? '')); $price = (int)($p['price'] ?? 0);
   if ($name === '' || $price < 1) out(['error' => 'Вкажіть назву та ціну'], 422);
-  $cat = in_array($p['category'] ?? '', ['top', 'jacket', 'windbreaker', 'puffer', 'vest', 'pants', 'jeans', 'shorts', 'tshirt', 'bags', 'accessories', 'other'], true) ? $p['category'] : 'top';
-  $sub = ($cat === 'top' && in_array($p['sub'] ?? '', ['hoodie', 'ziphoodie', 'sweatshirt', 'longsleeve', 'sweater', 'cardigan', 'fleece'], true)) ? $p['sub'] : '';
+  $subs = ['top' => ['hoodie', 'ziphoodie', 'sweatshirt', 'longsleeve', 'sweater', 'cardigan', 'fleece'], 'pants' => ['pants', 'jeans'], 'wind' => ['windbreaker', 'vest'], 'outer' => ['puffer', 'jacket'], 'shorts' => ['shorts', 'denimshorts']];
+  $cat = in_array($p['category'] ?? '', ['top', 'pants', 'wind', 'outer', 'shorts', 'tshirt', 'bags', 'accessories', 'other'], true) ? $p['category'] : 'top';
+  $sub = (isset($subs[$cat]) && in_array($p['sub'] ?? '', $subs[$cat], true)) ? $p['sub'] : '';
   $imgs = [];
   foreach (array_slice((array)($p['images'] ?? []), 0, 12) as $s) { $u = is_string($s) ? saveImg($s, $upDir) : null; if ($u) $imgs[] = $u; }
   $id = (string)($p['id'] ?? '');
