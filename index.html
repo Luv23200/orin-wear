@@ -9,8 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="ORIN WEAR">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="96x96" href="/orin-favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/orin-favicon.png">
 <link rel="shortcut icon" href="/orin-favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/orin-icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/orin-apple-touch.png">
@@ -79,7 +78,7 @@ footer{border-top:1px solid var(--line);padding:30px 5%;display:flex;justify-con
 @media(max-width:390px){.filter{padding:9px 10px}.search{width:100%}.toolbar{align-items:stretch}.filters{width:100%}.section-head{align-items:start;flex-direction:column}}
 
 /* ORIN WEAR — EDITORIAL REDESIGN */
-:root{--bg:#f1eee7;--panel:#fffdf8;--panel2:#e8e3d9;--text:#171714;--muted:#77766f;--line:#c9c4b9;--accent:#e34b2f;--accent2:#e34b2f}
+:root{--bg:#f1eee7;--panel:#fffdf8;--panel2:#e8e3d9;--text:#171714;--muted:#77766f;--line:#c9c4b9;--accent:#e84b9b;--accent2:#e84b9b}
 body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
 .ticker{height:30px;background:#171714;color:#f1eee7;font-size:9px;letter-spacing:2.8px}
 header{height:88px;background:#f1eee7f2;border-bottom:1px solid #c9c4b9;padding:0 6%;grid-template-columns:1fr auto 1fr}
@@ -157,8 +156,8 @@ footer strong{color:#f1eee7}
  .mobile-menu-top{display:flex;justify-content:space-between;align-items:center;color:#aaa79e;font-size:9px;letter-spacing:2px;border-bottom:1px solid #48463f;padding-bottom:22px}
  .mobile-menu-top button{background:none;border:0;color:#f1eee7;font-size:25px}
  .mobile-menu>a{display:flex;align-items:center;gap:14px;text-decoration:none;color:#f1eee7;font-size:clamp(28px,8vw,46px);font-weight:1000;letter-spacing:-2px;padding:19px 0;border-bottom:1px solid #48463f}
- .mobile-menu>a small{font-size:10px;letter-spacing:1px;color:#e34b2f}
- .mobile-menu>a span{margin-left:auto;color:#e34b2f;font-size:22px}
+ .mobile-menu>a small{font-size:10px;letter-spacing:1px;color:#e84b9b}
+ .mobile-menu>a span{margin-left:auto;color:#e84b9b;font-size:22px}
  .mobile-menu-foot{margin-top:auto;color:#aaa79e;font-size:9px;letter-spacing:2px}
  body.menu-open{overflow:hidden}
  main{padding:16px 4% 60px}
@@ -171,10 +170,39 @@ footer strong{color:#f1eee7}
 @media(max-width:390px){.menu-toggle{padding:9px;font-size:9px}.actions{gap:4px}.round{width:35px;height:35px}}
 
 
+
+/* About section — brand story */
+.about{
+  grid-template-columns:.8fr 1.2fr!important;
+  align-items:start!important;
+  gap:clamp(28px,5vw,72px)!important;
+  border-radius:24px!important;
+}
+.about-heading{position:sticky;top:115px}
+.about-kicker,.about-subtitle{
+  display:block;color:#e84b9b;font-size:9px;font-weight:900;
+  letter-spacing:2.5px;line-height:1.6
+}
+.about h2{margin:22px 0!important;line-height:.92}
+.about-subtitle{color:#f2efe8;margin-top:24px}
+.about-copy{display:grid;gap:17px;align-self:center}
+.about-copy p{margin:0!important;max-width:650px}
+.about-copy strong{color:#f2efe8}
+.about-signature{
+  padding-top:18px;border-top:1px solid #ffffff30;
+  color:#e84b9b!important;font-weight:900;letter-spacing:1px
+}
+@media(max-width:760px){
+  .about{grid-template-columns:1fr!important;gap:26px!important}
+  .about-heading{position:static}
+  .about h2{font-size:clamp(42px,12vw,68px)!important}
+  .about-copy{gap:14px}
+}
+
 /* ===== ORIN WEAR / SELECTED AREAS — REBUILT ===== */
 :root{
   --bg:#f2efe8;--text:#171714;--muted:#77736b;--line:#d2cbbf;
-  --accent:#e34a32;--accent2:#e34a32;
+  --accent:#e84b9b;--accent2:#e84b9b;
 }
 body{background:#f2efe8!important;color:#171714!important}
 .ticker{
@@ -210,8 +238,8 @@ header{
   border-radius:50%!important;background:#fffdf8!important;color:#171714!important;
   font-size:18px!important;transition:.2s
 }
-.round:hover{background:#e34a32!important;border-color:#e34a32!important;color:#fff!important}
-.count{background:#e34a32!important;color:#fff!important}
+.round:hover{background:#e84b9b!important;border-color:#e84b9b!important;color:#fff!important}
+.count{background:#e84b9b!important;color:#fff!important}
 .menu-toggle{display:none}
 
 /* Hero: large editorial block with headline left and action on the right */
@@ -236,10 +264,10 @@ main{max-width:1500px!important;padding:25px clamp(18px,6.2vw,94px) 85px!importa
 }
 .hero>div:first-child{grid-column:1;grid-row:1 / span 2;align-self:center}
 .eyebrow{
-  color:#e34a32!important;font-size:9px!important;font-weight:1000!important;
+  color:#e84b9b!important;font-size:9px!important;font-weight:1000!important;
   letter-spacing:3px!important;display:flex;align-items:center;gap:10px
 }
-.eyebrow:before{content:"";width:25px;height:2px;background:#e34a32}
+.eyebrow:before{content:"";width:25px;height:2px;background:#e84b9b}
 h1{
   margin:24px 0 0!important;color:#171714!important;
   font-size:clamp(76px,10.5vw,145px)!important;line-height:.78!important;
@@ -260,7 +288,7 @@ h1{
   padding:17px 22px!important;font-size:9px!important;font-weight:1000!important;
   letter-spacing:1.2px!important;border:1px solid #171714;transition:.2s
 }
-.hero-cta:hover{background:#e34a32!important;border-color:#e34a32!important;color:#fff!important;transform:translateY(-2px)}
+.hero-cta:hover{background:#e84b9b!important;border-color:#e84b9b!important;color:#fff!important;transform:translateY(-2px)}
 
 /* Catalog heading and controls: category chips + centered search + count */
 .section-head{display:flex!important;align-items:end!important;justify-content:space-between!important;margin:0 0 20px!important}
@@ -285,7 +313,7 @@ h1{
   color:#171714!important;padding:0 16px!important;font-size:11px!important;
   letter-spacing:.5px!important;outline:none!important
 }
-.search:focus{border-color:#e34a32!important;box-shadow:0 0 0 3px #e34a3218!important}
+.search:focus{border-color:#e84b9b!important;box-shadow:0 0 0 3px #e84b9b18!important}
 #productCount{
   justify-self:end!important;color:#555149!important;font-size:9px!important;
   font-weight:1000!important;letter-spacing:1px!important;white-space:nowrap;
@@ -367,7 +395,7 @@ h1{
   letter-spacing:0;
 }
 .desktop-nav a{border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important}
-.desktop-nav a:hover{background:transparent!important;color:#e34a32!important;border-bottom-color:#e34a32!important}
+.desktop-nav a:hover{background:transparent!important;color:#e84b9b!important;border-bottom-color:#e84b9b!important}
 .filters{
   display:flex!important;align-items:center!important;gap:22px!important;
   border:0!important;background:transparent!important
@@ -380,7 +408,7 @@ h1{
 }
 .filter:after{
   content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;
-  background:#e34a32;transition:right .2s ease
+  background:#e84b9b;transition:right .2s ease
 }
 .filter.active,.filter:hover{
   color:#171714!important;background:transparent!important;border:0!important
@@ -405,13 +433,13 @@ h1{
 .desktop-nav a{padding:10px 17px!important;border:0!important;border-radius:999px!important;font-size:11px!important;font-weight:700!important;letter-spacing:.2px!important;white-space:nowrap;color:#5f5b53!important;background:transparent!important;transition:background .25s,color .25s!important}
 .desktop-nav a:hover{color:#171714!important;background:#ece7dc!important}
 .desktop-nav a.active{color:#f2efe8!important;background:#171714!important}
-.desktop-nav a:focus-visible{outline:2px solid #e34a32;outline-offset:2px}
+.desktop-nav a:focus-visible{outline:2px solid #e84b9b;outline-offset:2px}
 @media(min-width:761px) and (max-width:1100px){header{padding:0 2%!important;gap:8px!important}.desktop-nav a{padding:9px 8px!important;font-size:10px!important}.brand span{display:none}}
 @media(max-width:760px){.desktop-nav{display:none!important}}
 
 
 /* Hero: dark poster */
-.hero{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:48px!important;min-height:540px!important;padding:clamp(26px,4.5vw,60px)!important;border:0!important;border-radius:28px!important;background:radial-gradient(circle at 88% 8%,#e34a3240 0,transparent 48%),#171714!important;color:#f2efe8!important}
+.hero{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:48px!important;min-height:540px!important;padding:clamp(26px,4.5vw,60px)!important;border:0!important;border-radius:28px!important;background:radial-gradient(circle at 88% 8%,#e84b9b40 0,transparent 48%),#171714!important;color:#f2efe8!important}
 .hero:before{display:none!important}
 .hero:after{content:'ORIN'!important;right:-1%!important;top:4%!important;bottom:auto!important;font-size:clamp(130px,25vw,350px)!important;color:transparent!important;-webkit-text-stroke:1px #f2efe81c}
 .hero>div:first-child{align-self:flex-start!important;position:relative;z-index:1}
@@ -522,7 +550,7 @@ a.modal-close{text-decoration:none;line-height:1;display:block}
 .gal-num{-webkit-transform:translate3d(-50%,0,0)}
 .gal-bar{display:none;align-items:center;justify-content:center;gap:12px;padding:12px 0 2px}
 .gal-bar button{width:56px;height:44px;border:0;border-radius:0;background:#171714;color:#fff;font-size:28px!important;line-height:1;padding:0 0 4px;touch-action:manipulation}
-.gal-bar button:active{background:#e34a32}
+.gal-bar button:active{background:#e84b9b}
 .gal-bar span{min-width:60px;text-align:center;font-size:15px;color:#171714}
 @media(max-width:760px),(hover:none){.gal-bar{display:flex}}
 /* Gallery arrows: always visible and easy to tap on touch screens */
@@ -534,9 +562,9 @@ a.modal-close{text-decoration:none;line-height:1;display:block}
 }
 
 /* ===== BLACK THEME (final override) ===== */
-:root{--bg:#0a0a0a;--panel:#141414;--panel2:#1a1a1a;--text:#f2efe8;--muted:#8f8c84;--line:#2a2a2a;--accent:#e34a32;--accent2:#e34a32}
+:root{--bg:#0a0a0a;--panel:#141414;--panel2:#1a1a1a;--text:#f2efe8;--muted:#8f8c84;--line:#2a2a2a;--accent:#e84b9b;--accent2:#e84b9b}
 html body{background:#0a0a0a!important;color:#f2efe8!important}
-html body .ticker{background:#e34a32!important;color:#0a0a0a!important}
+html body .ticker{background:#e84b9b!important;color:#0a0a0a!important}
 html body header{background:#0a0a0af2!important;border-bottom:1px solid #262626!important;box-shadow:none!important}
 html body .desktop-nav a{color:#f2efe8!important}
 html body .desktop-nav a:hover{background:#f2efe8!important;color:#0a0a0a!important}
@@ -544,7 +572,7 @@ html body .brand{background:transparent!important;border:0!important;color:#f2ef
 html body .brand img{border-radius:8px!important}
 html body .brand img{mix-blend-mode:normal!important}
 html body .round{background:#141414!important;border-color:#3a3a3a!important;color:#f2efe8!important}
-html body .round:hover{background:#e34a32!important;border-color:#e34a32!important;color:#fff!important}
+html body .round:hover{background:#e84b9b!important;border-color:#e84b9b!important;color:#fff!important}
 html body .menu-toggle{background:#f2efe8!important;color:#0a0a0a!important;border-color:#f2efe8!important}
 html body .section-head h2,html body .section-head h1{color:#f2efe8!important}
 html body .section-head span,html body #productCount{color:#8f8c84!important}
@@ -565,7 +593,7 @@ html body footer strong{color:#f2efe8!important}
 html body footer .filter{color:#f2efe8!important}
 html body .static-more{background:#f2efe8!important;color:#0a0a0a!important}
 html body .gal-bar button{background:#f2efe8!important;color:#0a0a0a!important}
-html body .gal-bar button:active{background:#e34a32!important;color:#fff!important}
+html body .gal-bar button:active{background:#e84b9b!important;color:#fff!important}
 html body .gal-bar span{color:#f2efe8!important}
 html body .modal{background:#000000e6!important}
 html body .modal-card{background:#141414!important;color:#f2efe8!important;border:1px solid #333!important}
@@ -575,7 +603,7 @@ html body .product-detail h2,html body .detail-price{color:#f2efe8!important}
 html body .product-detail p{color:#b5b1a8!important}
 html body .product-detail .gs-slide img,html body .gal-big>img{background:#0a0a0a!important}
 html body .primary,html body .checkout{background:#f2efe8!important;color:#0a0a0a!important}
-html body .primary:hover,html body .checkout:hover{background:#e34a32!important;color:#fff!important}
+html body .primary:hover,html body .checkout:hover{background:#e84b9b!important;color:#fff!important}
 html body .overlay{background:#000000c0!important}
 html body .drawer{background:#111!important;color:#f2efe8!important;border-left:1px solid #2f2f2f!important}
 html body .drawer-head{border-color:#2f2f2f!important}
@@ -590,7 +618,7 @@ html body .gal-hint{color:#8f8c84}
 @media(max-width:760px){
  html body #productModal .modal-close,html body a.modal-close{background:#f2efe8!important;color:#0a0a0a!important}
 }
-.order-btn{display:block;margin-top:10px;padding:14px;background:#e34a32;color:#fff!important;text-align:center;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.14em;border:0;cursor:pointer}
+.order-btn{display:block;margin-top:10px;padding:14px;background:#e84b9b;color:#fff!important;text-align:center;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.14em;border:0;cursor:pointer}
 .order-btn:hover,.order-btn:active{background:#f2efe8;color:#0a0a0a!important}
 .product-detail .order-btn{width:100%;margin-top:10px;min-height:50px;display:grid;place-items:center}
 @media(max-width:760px){html body footer .filter{width:100%;padding:16px;margin-top:6px;border:1px solid #3a3a3a!important;color:#f2efe8!important}}
@@ -865,7 +893,21 @@ html body .hero:after {z-index:3!important;}
     <div class="subfilters" id="subfilters"></div>
     <div class="grid" id="products"></div>
   </section>
-  <section class="about" id="about"><h2>NOT JUST<br>AN OUTFIT.</h2><p>ORIN WEAR — онлайн-магазин одягу та streetwear бренд. Бренд також можуть шукати за назвами «Орін Вір» або «Орин Вир». Обирай речі, переглядай нові колекції та замовляй одяг через Telegram.</p></section>
+  <section class="about" id="about">
+  <div class="about-heading">
+    <span class="about-kicker">GET TO KNOW US</span>
+    <h2>NOT JUST<br>AN OUTFIT.</h2>
+    <span class="about-subtitle">OUR STYLE. YOUR IDENTITY.</span>
+  </div>
+  <div class="about-copy">
+    <p><strong>ORIN WEAR — NOT JUST AN OUTFIT.</strong></p>
+    <p><strong>ORIN WEAR</strong> — інтернет-магазин сучасного одягу для тих, хто цінує стиль, індивідуальність та увагу до деталей.</p>
+    <p>В ORIN WEAR ти знайдеш різноманіття моделей, актуальні силуети, впізнавану естетику та деталі, які формують характер кожного образу.</p>
+    <p><strong>DISCOVER YOUR STYLE.</strong><br>Стеж за новими надходженнями, відкривай актуальні колекції та обирай те, що найкраще відображає саме тебе.</p>
+    <p>Переглядай каталог ORIN WEAR та оформлюй замовлення онлайн. Також у Telegram-каналі <strong>orin.wear</strong> — свіжі новини та підтримка 24/7.</p>
+    <p class="about-signature">ORIN WEAR — NOT JUST AN OUTFIT. IT’S YOUR IDENTITY.</p>
+  </div>
+</section>
 </main>
 <footer><strong>ORIN WEAR</strong><span>© 2026 ORIN WEAR. ALL RIGHTS RESERVED.</span><span id="verMark" style="opacity:.5;font-size:10px">v15</span><span>ORDERS: @orinwear</span><button class="filter" onclick="openAdmin()">АДМІН-ПАНЕЛЬ ✦</button></footer>
 
