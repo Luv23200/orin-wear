@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Host} ^orin-wear-production\.up\.railway\.app$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^orin-wear-production\.up\.railway\.app$ [NC]
+RewriteRule ^(.*)$ https://orinwear.fun/$1 [R=301,L]
