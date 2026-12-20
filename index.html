@@ -869,6 +869,10 @@ html body #products.h-scroll::-webkit-scrollbar{height:6px}html body #products.h
 @media(max-width:1100px){html body #products.h-scroll{grid-auto-columns:calc((min(100vw,1380px)*.9 - 28px)/3)!important}}
 @media(max-width:760px){html body #products.h-scroll{column-gap:10px!important;row-gap:18px!important;grid-auto-columns:calc((100vw*.92 - 10px)/2.15)!important}.hs-arrows{display:none!important}}
 </style>
+<style id="more-css">
+.more-btn{display:block;margin:26px auto 0;padding:15px 38px;background:transparent;color:#f5f5f2;border:1px solid #f02b91;font-size:11px;font-weight:900;letter-spacing:2px;cursor:pointer;transition:.2s}
+.more-btn:hover,.more-btn:active{background:#f02b91;color:#090909}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grain" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">
@@ -1002,13 +1006,18 @@ let activeFilter = 'all';
 
 function money(n){return Number(n||0).toLocaleString('uk-UA')+' ₴'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const PAGE=14; /* 7 + 7: по 14 товарів, далі кнопка «Показати більше» */
 function renderProducts(){
   const q=(document.getElementById('search')?.value||'').toLowerCase().trim();
   const ok=p=>activeFilter==='all'||(activeFilter==='ny'?p.ny:p.category===activeFilter&&(activeSub==='all'||p.sub===activeSub));
   const visible=products.map((p,i)=>({...p,_i:i})).filter(p=>ok(p)&&(!q||p.name.toLowerCase().includes(q)));
-  document.getElementById('productCount').textContent=visible.length+' ТОВАРІВ';
+  const _k=activeFilter+'|'+activeSub+'|'+q;if(window._pk!==_k){window._pk=_k;window._lim=PAGE}
+  const total=visible.length;visible.length=Math.min(total,window._lim);
+  document.getElementById('productCount').textContent=total+' ТОВАРІВ';
   document.getElementById('subfilters').innerHTML=SUBMAP[activeFilter]?[['all','ВСІ'],...SUBMAP[activeFilter].map(s=>[s[0],s[1].toUpperCase()])].map(([v,t])=>`<button class="sub${activeSub===v?' active':''}" onclick="setSub('${v}')">${t}</button>`).join(''):'';
   document.getElementById('products').innerHTML=visible.length?visible.map(p=>`<article class="product" onclick="openProduct(${p._i})"><div class="photo">${gallery(p)}<span class="tag">${esc(p.tag||'ORIN DROP')}</span></div>${galBar(p)}<div class="info"><div class="name">${esc(p.name)}</div><div class="price">${priceHtml(p)}</div></div><div class="details">${esc(p.sizes||'Розміри уточнюйте')}</div><a class="order-btn" href="${orderUrl(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">ЗАМОВИТИ В TELEGRAM</a></article>`).join(''):'<div class="empty">ТОВАРІВ НЕ ЗНАЙДЕНО</div>';
+  let mb=document.getElementById('moreBtn');if(!mb){mb=document.createElement('button');mb.id='moreBtn';mb.type='button';mb.className='more-btn';mb.textContent='ПОКАЗАТИ БІЛЬШЕ';mb.onclick=()=>{window._lim+=PAGE;renderProducts()};document.getElementById('products').after(mb)}
+  mb.style.display=total>visible.length?'block':'none';
   hScrollSync();
 }
 const HSCROLL=false; /* true = у «ВСЕ» товари гортаються вбік у 2 ряди */
