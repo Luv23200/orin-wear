@@ -1056,7 +1056,8 @@ let products=[],isAdmin=false,activeSub='all';
 let settings={bannerOn:true,bannerTitle:'НОВОРІЧНІ ПРОПОЗИЦІЇ',bannerText:'Святкові ціни на улюблені речі. Обирай подарунок собі та близьким.'};
 const SUBMAP={top:[['hoodie','Худі'],['ziphoodie','Зіп худі'],['sweatshirt','Світшоти'],['longsleeve','Лонгсліви'],['sweater','Светри'],['cardigan','Кардигани'],['fleece','Фліси']],pants:[['pants','Штани'],['jeans','Джинси']],wind:[['windbreaker','Вітровки'],['vest','Жилетки']],outer:[['puffer','Пуховики'],['jacket','Куртки']],shorts:[['shorts','Шорти'],['denimshorts','Джинсові шорти']], 'bags-accessories':[['accessories','Аксесуари'],['bags','Сумки']]};
 const CATS=[['top','Кофти'],['pants','Штани | Джинси'],['wind','Вітровки | Жилетки'],['outer','Пуховики | Куртки'],['shorts','Шорти'],['tshirt','Футболки'],['hats','Головні убори'],['bags-accessories','Сумки та аксесуари'],['other','Різне']];
-function fixCat(p){const m={jacket:['outer','jacket'],puffer:['outer','puffer'],windbreaker:['wind','windbreaker'],vest:['wind','vest'],jeans:['pants','jeans']};if(m[p.category]){p.sub=m[p.category][1];p.category=m[p.category][0]}else if(p.category==='pants'&&!p.sub)p.sub='pants';else if(p.category==='shorts'&&!p.sub)p.sub='shorts';return p}
+const HAT_RE=/шапк|кепк|бейсболк|панам|біні|бини|капелюх|beanie|\bcap\b|\bhat\b/i;
+function fixCat(p){if(p.category==='top'&&HAT_RE.test(p.name||'')){p.category='hats';p.sub=''}const m={jacket:['outer','jacket'],puffer:['outer','puffer'],windbreaker:['wind','windbreaker'],vest:['wind','vest'],jeans:['pants','jeans']};if(m[p.category]){p.sub=m[p.category][1];p.category=m[p.category][0]}else if(p.category==='pants'&&!p.sub)p.sub='pants';else if(p.category==='shorts'&&!p.sub)p.sub='shorts';return p}
 async function api(a,body){const r=await fetch('api.php?a='+a,{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json','X-Requested-With':'orin'}:{},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({error:'Сервер повернув неочікувану відповідь (потрібен хостинг з PHP)'}));if(!r.ok||j.error)throw new Error(j.error||'Помилка сервера');return j}
 function newestFirst(a){const t=p=>Number(p.createdAt||p.created||p.ts||p.time||0);return a.some(t)?a.slice().sort((x,y)=>t(y)-t(x)):a.slice().reverse()}
 function applyData(j){products=newestFirst((j.products||[]).map(fixCat));if(j.settings)settings=Object.assign(settings,j.settings);isAdmin=!!j.admin;renderBanner();renderProducts()}
@@ -1168,7 +1169,7 @@ async function saveProduct(i){
   if(window.photoJobs>0){uiAlert('Зачекай секунду, фото ще завантажуються.');return}
   const g=x=>document.getElementById(x),name=g('fName').value.trim(),price=Number(g('fPrice').value);
   if(!name||!price||price<1){uiAlert('Вкажи назву та коректну ціну.');return}
-  const cat=g('fCat').value;
+  let cat=g('fCat').value;if(cat==='top'&&HAT_RE.test(name))cat='hats';
   const p={id:i<0?'':products[i].id,name,price,oldPrice:Number(g('fOld').value)||0,category:cat,sub:SUBMAP[cat]?g('fSub').value:'',ny:g('fNy').checked,tag:g('fTag').value.trim()||'ORIN DROP',description:g('fDesc').value.trim(),sizes:g('fSizes').value.trim(),images:[...window.pendingImages]};
   uiAlert('Зберігаю...');
   try{applyData(await api('save',{product:p}));renderAdmin();uiAlert('Збережено — товар видно всім відвідувачам.')}catch(e){uiAlert(e.message)}
